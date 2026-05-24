@@ -1,0 +1,28 @@
+//SPDX-License-Identifier: GPL-3.0-only
+
+pragma solidity 0.8.20;
+
+import {Test, console2} from "forge-std/Test.sol";
+import {HorseStore} from "../../src/horseStoreV1/HorseStore.sol";
+import {IHorseStore} from "../../src/horseStoreV1/IHorseStore.sol";
+
+abstract contract Base_TestV1 is Test {
+    IHorseStore public horseStore;
+
+    function setUp() public virtual {
+        horseStore = IHorseStore(address(new HorseStore()));
+    }
+
+    function testReadValue() public {
+        uint256 initNumHorses = horseStore.readNumberOfHorses();
+        assertEq(0, initNumHorses);
+    }
+
+
+    function testUpdateValue() public {
+        uint256 numberOfHorses = 777;
+        horseStore.updateHorseNumber(numberOfHorses);
+        assertEq(numberOfHorses, horseStore.readNumberOfHorses());
+
+    }
+}
